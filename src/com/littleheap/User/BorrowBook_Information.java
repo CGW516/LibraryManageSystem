@@ -174,7 +174,12 @@ public class BorrowBook_Information extends JPanel implements ActionListener {
 				Book book = recommendBooks.get(i);
 				recommendInfo += "【"+(i+1)+"】《"+book.name+"》\n";
 				recommendInfo += "    ����ƣ�"+book.classname+"\n";
-				recommendInfo += "    ���룺����\n";
+				//������ʾ������Ϣ���Ϊ�ջ�Ϊnull����ʾ"δ֪"
+				String author = book.author;
+				if(author == null || author.equals("") || author.equals("null")) {
+					author = "δ֪";
+				}
+				recommendInfo += "    ���룺"+author+"\n";
 				recommendInfo += "    ״̣�"+(book.state.equals("in") ? "�ɽ���" : "�ѽ���")+"\n";
 				recommendInfo += "    �༶��"+book.number+"\n\n";
 				

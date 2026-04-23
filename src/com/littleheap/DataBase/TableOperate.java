@@ -305,7 +305,7 @@ public class TableOperate {
     }
     
     //��������
-    public static void insertBook(String number,String classnumber,String name,String classname,String price,String state,String total) {
+    public static void insertBook(String number,String classnumber,String name,String classname,String author,String price,String state,String total) {
     	try{
             //����Class.forName()����������������
             Class.forName("com.mysql.jdbc.Driver");
@@ -318,7 +318,7 @@ public class TableOperate {
             Statement stmt = conn.createStatement(); //����Statement����
             System.out.println("�ɹ����ӵ����ݿ�-insertBook");
 
-            String sql = "insert into "+classname+"Book"+" values('"+number+"','"+classnumber+"','"+name+"','"+classname+"','"+price+"','"+state+"','"+total+"','null','null','null');";    //Ҫִ�е�SQL
+            String sql = "insert into "+classname+"Book"+" values('"+number+"','"+classnumber+"','"+name+"','"+classname+"','"+author+"','"+price+"','"+state+"','"+total+"','null','null','null');";    //Ҫִ�е�SQL
             
             PreparedStatement stmts = conn.prepareStatement(sql);
             stmts.executeUpdate();  
@@ -346,7 +346,7 @@ public class TableOperate {
             Statement stmt = conn.createStatement(); //����Statement����
             System.out.println("�ɹ����ӵ����ݿ�-newClass");
 
-            String sql = "CREATE TABLE "+classname+"Book(number VARCHAR(255) primary key,classnumber VARCHAR(255),name VARCHAR(255),classname VARCHAR(255),price VARCHAR(255),state VARCHAR(255),total VARCHAR(255),current VARCHAR(255),dateon VARCHAR(255),dateoff VARCHAR(255));";    //Ҫִ�е�SQL
+            String sql = "CREATE TABLE "+classname+"Book(number VARCHAR(255) primary key,classnumber VARCHAR(255),name VARCHAR(255),classname VARCHAR(255),author VARCHAR(255),price VARCHAR(255),state VARCHAR(255),total VARCHAR(255),current VARCHAR(255),dateon VARCHAR(255),dateoff VARCHAR(255));";    //Ҫִ�е�SQL
             
             PreparedStatement stmts = conn.prepareStatement(sql);
             stmts.executeUpdate();  
@@ -406,27 +406,44 @@ public class TableOperate {
 
             String sql = "select * from "+classname+"Book;";    //Ҫִ�е�SQL
             ResultSet rs = stmt.executeQuery(sql);//�������ݶ���
-                while (rs.next()){
-                	Book book = new Book();
-                    book.number = rs.getString(1);
-                    book.classnumber = rs.getString(2);
-                    book.name = rs.getString(3);
-                    book.classname = rs.getString(4);
-                    book.price = rs.getString(5);
-                    book.state = rs.getString(6);
-                    book.total = rs.getString(7);
-                    book.current = rs.getString(8);
-                    book.dateon = rs.getString(9);
-                    book.dateoff = rs.getString(10);
-                    Information.bookarray.add(book);
-                }
-                rs.close();
-                stmt.close();
-                conn.close();
-            }catch(Exception e)
-            {
-                e.printStackTrace();
+            ResultSetMetaData rsmd = rs.getMetaData();
+            int columnCount = rsmd.getColumnCount();
+            
+            //�����б����Ƿ���author�ֶ�
+            boolean hasAuthor = false;
+            for(int i=1; i<=columnCount; i++) {
+            	if("author".equalsIgnoreCase(rsmd.getColumnName(i))) {
+            		hasAuthor = true;
+            		break;
+            	}
             }
+            
+            while (rs.next()){
+            	Book book = new Book();
+                book.number = rs.getString("number");
+                book.classnumber = rs.getString("classnumber");
+                book.name = rs.getString("name");
+                book.classname = rs.getString("classname");
+                if(hasAuthor) {
+                	book.author = rs.getString("author");
+                } else {
+                	book.author = "δ֪";
+                }
+                book.price = rs.getString("price");
+                book.state = rs.getString("state");
+                book.total = rs.getString("total");
+                book.current = rs.getString("current");
+                book.dateon = rs.getString("dateon");
+                book.dateoff = rs.getString("dateoff");
+                Information.bookarray.add(book);
+            }
+            rs.close();
+            stmt.close();
+            conn.close();
+        }catch(Exception e)
+        {
+            e.printStackTrace();
+        }
     }
     
     //���������Ϣ
@@ -826,18 +843,35 @@ public class TableOperate {
                 //��ѯ���ø÷���еĿɽ���ͼ��
                 String sql = "select * from "+className+"Book where state='in';";
                 ResultSet rs = stmt.executeQuery(sql);
+                ResultSetMetaData rsmd = rs.getMetaData();
+                int columnCount = rsmd.getColumnCount();
+                
+                //�����б����Ƿ���author�ֶ�
+                boolean hasAuthor = false;
+                for(int i=1; i<=columnCount; i++) {
+                	if("author".equalsIgnoreCase(rsmd.getColumnName(i))) {
+                		hasAuthor = true;
+                		break;
+                	}
+                }
+                
                 while (rs.next()){
                 	Book book = new Book();
-                    book.number = rs.getString(1);
-                    book.classnumber = rs.getString(2);
-                    book.name = rs.getString(3);
-                    book.classname = rs.getString(4);
-                    book.price = rs.getString(5);
-                    book.state = rs.getString(6);
-                    book.total = rs.getString(7);
-                    book.current = rs.getString(8);
-                    book.dateon = rs.getString(9);
-                    book.dateoff = rs.getString(10);
+                    book.number = rs.getString("number");
+                    book.classnumber = rs.getString("classnumber");
+                    book.name = rs.getString("name");
+                    book.classname = rs.getString("classname");
+                    if(hasAuthor) {
+                    	book.author = rs.getString("author");
+                    } else {
+                    	book.author = "δ֪";
+                    }
+                    book.price = rs.getString("price");
+                    book.state = rs.getString("state");
+                    book.total = rs.getString("total");
+                    book.current = rs.getString("current");
+                    book.dateon = rs.getString("dateon");
+                    book.dateoff = rs.getString("dateoff");
                     recommendBooks.add(book);
                 }
                 rs.close();
@@ -916,18 +950,35 @@ public class TableOperate {
                 //��ѯ���ø÷���еĿɽ���ͼ��
                 String sql = "select * from "+className+"Book where state='in' limit 3;";
                 ResultSet rs = stmt.executeQuery(sql);
+                ResultSetMetaData rsmd = rs.getMetaData();
+                int columnCount = rsmd.getColumnCount();
+                
+                //�����б����Ƿ���author�ֶ�
+                boolean hasAuthor = false;
+                for(int i=1; i<=columnCount; i++) {
+                	if("author".equalsIgnoreCase(rsmd.getColumnName(i))) {
+                		hasAuthor = true;
+                		break;
+                	}
+                }
+                
                 while (rs.next()){
                 	Book book = new Book();
-                    book.number = rs.getString(1);
-                    book.classnumber = rs.getString(2);
-                    book.name = rs.getString(3);
-                    book.classname = rs.getString(4);
-                    book.price = rs.getString(5);
-                    book.state = rs.getString(6);
-                    book.total = rs.getString(7);
-                    book.current = rs.getString(8);
-                    book.dateon = rs.getString(9);
-                    book.dateoff = rs.getString(10);
+                    book.number = rs.getString("number");
+                    book.classnumber = rs.getString("classnumber");
+                    book.name = rs.getString("name");
+                    book.classname = rs.getString("classname");
+                    if(hasAuthor) {
+                    	book.author = rs.getString("author");
+                    } else {
+                    	book.author = "δ֪";
+                    }
+                    book.price = rs.getString("price");
+                    book.state = rs.getString("state");
+                    book.total = rs.getString("total");
+                    book.current = rs.getString("current");
+                    book.dateon = rs.getString("dateon");
+                    book.dateoff = rs.getString("dateoff");
                     recommendBooks.add(book);
                 }
                 rs.close();
