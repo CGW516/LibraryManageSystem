@@ -8,23 +8,23 @@ import com.littleheap.Static.Information;
 
 public class TableOperate {
 	
-	//Êý¾Ý¿â²éÑ¯Á¬½ÓÄ£°å
+	//ï¿½ï¿½ï¿½Ý¿ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½Ä£ï¿½ï¿½
 	public TableOperate() {
 		try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯£¡");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â£¡");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿â£¡");
 
-            String sql = "select * from temp";    //ÒªÖ´ÐÐµÄSQL
-            ResultSet rs = stmt.executeQuery(sql);//´´½¨Êý¾Ý¶ÔÏó
-                System.out.println("±àºÅ"+"\t"+"ÐÕÃû"+"\t"+"ÄêÁä");
+            String sql = "select * from temp";    //ÒªÖ´ï¿½Ðµï¿½SQL
+            ResultSet rs = stmt.executeQuery(sql);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½ï¿½ï¿½
+                System.out.println("ï¿½ï¿½ï¿½"+"\t"+"ï¿½ï¿½ï¿½ï¿½"+"\t"+"ï¿½ï¿½ï¿½ï¿½");
                 while (rs.next()){
                     System.out.print(rs.getInt(1) + "\t");
                     System.out.print(rs.getString(2) + "\t");
@@ -40,23 +40,23 @@ public class TableOperate {
             }
 	}
     
-	//ÊÇ·ñ´æÔÚ¸ÃÓÃ»§
+	//ï¿½Ç·ï¿½ï¿½ï¿½Ú¸ï¿½ï¿½Ã»ï¿½
     public static boolean isExist_Customer(String user,String password) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-isExist_Customer");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-isExist_Customer");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-isExist_Customer");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-isExist_Customer");
 
-            String sql = "select * from Customer";    //ÒªÖ´ÐÐµÄSQL
-            ResultSet rs = stmt.executeQuery(sql);//´´½¨Êý¾Ý¶ÔÏó
-                System.out.println("ÓÃ»§Ãû"+"\t"+"\t"+"\t"+"ÃÜÂë");
+            String sql = "select * from Customer";    //ÒªÖ´ï¿½Ðµï¿½SQL
+            ResultSet rs = stmt.executeQuery(sql);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½ï¿½ï¿½
+                System.out.println("ï¿½Ã»ï¿½ï¿½ï¿½"+"\t"+"\t"+"\t"+"ï¿½ï¿½ï¿½ï¿½");
                 while (rs.next()){
                     System.out.print(rs.getString(1) + "\t");
                     System.out.print(rs.getString(2) + "\t");
@@ -78,23 +78,23 @@ public class TableOperate {
 		return false;
     }
     
-    //ÊÇ·ñ´æÔÚ¸Ã¹ÜÀíÔ±
+    //ï¿½Ç·ï¿½ï¿½ï¿½Ú¸Ã¹ï¿½ï¿½ï¿½Ô±
     public static boolean isExist_Manager(String user,String password) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-isExist_Manager");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-isExist_Manager");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-isExist_Manager");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-isExist_Manager");
 
-            String sql = "select * from Manager";    //ÒªÖ´ÐÐµÄSQL
-            ResultSet rs = stmt.executeQuery(sql);//´´½¨Êý¾Ý¶ÔÏó
-                System.out.println("ÓÃ»§Ãû"+"\t"+"\t"+"\t"+"ÃÜÂë");
+            String sql = "select * from Manager";    //ÒªÖ´ï¿½Ðµï¿½SQL
+            ResultSet rs = stmt.executeQuery(sql);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½ï¿½ï¿½
+                System.out.println("ï¿½Ã»ï¿½ï¿½ï¿½"+"\t"+"\t"+"\t"+"ï¿½ï¿½ï¿½ï¿½");
                 while (rs.next()){
                     System.out.print(rs.getString(1) + "\t");
                     System.out.print(rs.getString(2) + "\t");
@@ -116,21 +116,21 @@ public class TableOperate {
 		return false;
     }
 
-    //×¢²áÐÂÓÃ»§
+    //×¢ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½
     public static void regist_Customer(String user,String password) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-regist_Customer");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-regist_Customer");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-regist_Customer");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-regist_Customer");
 
-            String sql = "insert into Customer values('"+user+"','"+password+"');";    //ÒªÖ´ÐÐµÄSQL
+            String sql = "insert into Customer values('"+user+"','"+password+"');";    //ÒªÖ´ï¿½Ðµï¿½SQL
             
             PreparedStatement stmts = conn.prepareStatement(sql);
             stmts.executeUpdate();  
@@ -144,21 +144,21 @@ public class TableOperate {
             }
     }
     
-    //×¢²áÐÂ¹ÜÀíÔ±
+    //×¢ï¿½ï¿½ï¿½Â¹ï¿½ï¿½ï¿½Ô±
     public static void regist_Manager(String user,String password) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-regist_Manager");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-regist_Manager");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-regist_Manager");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-regist_Manager");
 
-            String sql = "insert into Manager values('"+user+"','"+password+"');";    //ÒªÖ´ÐÐµÄSQL
+            String sql = "insert into Manager values('"+user+"','"+password+"');";    //ÒªÖ´ï¿½Ðµï¿½SQL
             
             PreparedStatement stmts = conn.prepareStatement(sql);
             stmts.executeUpdate();  
@@ -172,21 +172,21 @@ public class TableOperate {
             }
     }
     
-    //¸Ä±äÓÃ»§µÄÃÜÂë
+    //ï¿½Ä±ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     public static void changePassword_Customer(String user,String password,String newPassword) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-changePassword");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-changePassword");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-changePassword");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-changePassword");
 
-            String sql = "update Customer set customer_password = '"+newPassword+"' where customer_user = '"+user+"';";    //ÒªÖ´ÐÐµÄSQL
+            String sql = "update Customer set customer_password = '"+newPassword+"' where customer_user = '"+user+"';";    //ÒªÖ´ï¿½Ðµï¿½SQL
             
             PreparedStatement stmts = conn.prepareStatement(sql);
             stmts.executeUpdate();  
@@ -200,21 +200,21 @@ public class TableOperate {
             }
     }
     
-    //¸Ä±ä¹ÜÀíÔ±µÄÃÜÂë
+    //ï¿½Ä±ï¿½ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     public static void changePassword_Manager(String user,String password,String newPassword) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-changePassword");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-changePassword");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-changePassword");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-changePassword");
 
-            String sql = "update Manager set manager_password = '"+newPassword+"' where manager_user = '"+user+"';";    //ÒªÖ´ÐÐµÄSQL
+            String sql = "update Manager set manager_password = '"+newPassword+"' where manager_user = '"+user+"';";    //ÒªÖ´ï¿½Ðµï¿½SQL
             
             PreparedStatement stmts = conn.prepareStatement(sql);
             stmts.executeUpdate();  
@@ -228,23 +228,23 @@ public class TableOperate {
             }
     }
 
-    //ÊÇ·ñ´æÔÚ¸ÃÓÃ»§Ãû
+    //ï¿½Ç·ï¿½ï¿½ï¿½Ú¸ï¿½ï¿½Ã»ï¿½ï¿½ï¿½
     public static boolean isExist_Customer_user(String user,String password) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-isExist_Customer");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-isExist_Customer");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-isExist_Customer");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-isExist_Customer");
 
-            String sql = "select * from Customer";    //ÒªÖ´ÐÐµÄSQL
-            ResultSet rs = stmt.executeQuery(sql);//´´½¨Êý¾Ý¶ÔÏó
-                System.out.println("ÓÃ»§Ãû"+"\t"+"\t"+"\t"+"ÃÜÂë");
+            String sql = "select * from Customer";    //ÒªÖ´ï¿½Ðµï¿½SQL
+            ResultSet rs = stmt.executeQuery(sql);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½ï¿½ï¿½
+                System.out.println("ï¿½Ã»ï¿½ï¿½ï¿½"+"\t"+"\t"+"\t"+"ï¿½ï¿½ï¿½ï¿½");
                 while (rs.next()){
                     System.out.print(rs.getString(1) + "\t");
                     System.out.print(rs.getString(2) + "\t");
@@ -266,23 +266,23 @@ public class TableOperate {
 		return false;
     }
 
-    //ÊÇ·ñ´æÔÚ¸Ã¹ÜÀíÔ±Ãû³Æ
+    //ï¿½Ç·ï¿½ï¿½ï¿½Ú¸Ã¹ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½ï¿½
     public static boolean isExist_Manager_user(String user,String password) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-isExist_Manager");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-isExist_Manager");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-isExist_Manager");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-isExist_Manager");
 
-            String sql = "select * from Manager";    //ÒªÖ´ÐÐµÄSQL
-            ResultSet rs = stmt.executeQuery(sql);//´´½¨Êý¾Ý¶ÔÏó
-                System.out.println("ÓÃ»§Ãû"+"\t"+"\t"+"\t"+"ÃÜÂë");
+            String sql = "select * from Manager";    //ÒªÖ´ï¿½Ðµï¿½SQL
+            ResultSet rs = stmt.executeQuery(sql);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½ï¿½ï¿½
+                System.out.println("ï¿½Ã»ï¿½ï¿½ï¿½"+"\t"+"\t"+"\t"+"ï¿½ï¿½ï¿½ï¿½");
                 while (rs.next()){
                     System.out.print(rs.getString(1) + "\t");
                     System.out.print(rs.getString(2) + "\t");
@@ -304,21 +304,21 @@ public class TableOperate {
 		return false;
     }
     
-    //²åÈëÐÂÊé
+    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     public static void insertBook(String number,String classnumber,String name,String classname,String price,String state,String total) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-insertBook");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-insertBook");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-insertBook");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-insertBook");
 
-            String sql = "insert into "+classname+"Book"+" values('"+number+"','"+classnumber+"','"+name+"','"+classname+"','"+price+"','"+state+"','"+total+"','null','null','null');";    //ÒªÖ´ÐÐµÄSQL
+            String sql = "insert into "+classname+"Book"+" values('"+number+"','"+classnumber+"','"+name+"','"+classname+"','"+price+"','"+state+"','"+total+"','null','null','null');";    //ÒªÖ´ï¿½Ðµï¿½SQL
             
             PreparedStatement stmts = conn.prepareStatement(sql);
             stmts.executeUpdate();  
@@ -332,21 +332,21 @@ public class TableOperate {
             }
     }
 
-    //ÐÂ½¨Àà±ð
+    //ï¿½Â½ï¿½ï¿½ï¿½ï¿½
     public static void newClass(String classnumber, String classname) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-newClass");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-newClass");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-newClass");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-newClass");
 
-            String sql = "CREATE TABLE "+classname+"Book(number VARCHAR(255) primary key,classnumber VARCHAR(255),name VARCHAR(255),classname VARCHAR(255),price VARCHAR(255),state VARCHAR(255),total VARCHAR(255),current VARCHAR(255),dateon VARCHAR(255),dateoff VARCHAR(255));";    //ÒªÖ´ÐÐµÄSQL
+            String sql = "CREATE TABLE "+classname+"Book(number VARCHAR(255) primary key,classnumber VARCHAR(255),name VARCHAR(255),classname VARCHAR(255),price VARCHAR(255),state VARCHAR(255),total VARCHAR(255),current VARCHAR(255),dateon VARCHAR(255),dateoff VARCHAR(255));";    //ÒªÖ´ï¿½Ðµï¿½SQL
             
             PreparedStatement stmts = conn.prepareStatement(sql);
             stmts.executeUpdate();  
@@ -360,21 +360,21 @@ public class TableOperate {
             }
     }
     
-    //É¾³ýÊé¼®ÐÅÏ¢
+    //É¾ï¿½ï¿½ï¿½é¼®ï¿½ï¿½Ï¢
     public static void deleteBook(String number, String classname) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-deleteBook");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-deleteBook");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-deleteBook");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-deleteBook");
 
-            String sql = "delete from "+classname+"Book where number = '"+number+"';";  //ÒªÖ´ÐÐµÄSQL
+            String sql = "delete from "+classname+"Book where number = '"+number+"';";  //ÒªÖ´ï¿½Ðµï¿½SQL
             
             PreparedStatement stmts = conn.prepareStatement(sql);
             stmts.executeUpdate();  
@@ -388,24 +388,24 @@ public class TableOperate {
             }
     }
 
-    //²éÑ¯Ä³ÀàÍ¼ÊéÐÅÏ¢
+    //ï¿½ï¿½Ñ¯Ä³ï¿½ï¿½Í¼ï¿½ï¿½ï¿½ï¿½Ï¢
     public static void search_classname(String classname) {
     	Information.bookarray.clear();
     	try{
     		
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-search_classname");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-search_classname");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-search_classname");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-search_classname");
 
-            String sql = "select * from "+classname+"Book;";    //ÒªÖ´ÐÐµÄSQL
-            ResultSet rs = stmt.executeQuery(sql);//´´½¨Êý¾Ý¶ÔÏó
+            String sql = "select * from "+classname+"Book;";    //ÒªÖ´ï¿½Ðµï¿½SQL
+            ResultSet rs = stmt.executeQuery(sql);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½ï¿½ï¿½
                 while (rs.next()){
                 	Book book = new Book();
                     book.number = rs.getString(1);
@@ -429,21 +429,21 @@ public class TableOperate {
             }
     }
     
-    //½èÊé¸ü¸ÄÐÅÏ¢
+    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢
     public static void borrowBook_Update(String classname,String number,String user,String dateoff) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-borrowBook_Customer");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-borrowBook_Customer");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-borrowBook_Customer");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-borrowBook_Customer");
 
-            String sql = "update "+classname+"Book set state = 'out' where number = '"+number+"';\n";    //ÒªÖ´ÐÐµÄSQL
+            String sql = "update "+classname+"Book set state = 'out' where number = '"+number+"';\n";    //ÒªÖ´ï¿½Ðµï¿½SQL
             PreparedStatement stmts_state = conn.prepareStatement(sql);
             stmts_state.executeUpdate();  
             stmts_state.close();
@@ -466,21 +466,21 @@ public class TableOperate {
             }
     }
     
-  //´´½¨ÓÃ»§Êý¾Ý¿â
+  //ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½
     public static void newCustomer(String user) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-newCustomer");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-newCustomer");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-newCustomer");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-newCustomer");
 
-            String sql = "CREATE TABLE "+user+"Customer (number VARCHAR(255) primary key,classname VARCHAR(255),name VARCHAR(255),dateoff VARCHAR(255));";    //ÒªÖ´ÐÐµÄSQL
+            String sql = "CREATE TABLE "+user+"Customer (number VARCHAR(255) primary key,classname VARCHAR(255),name VARCHAR(255),dateoff VARCHAR(255));";    //ÒªÖ´ï¿½Ðµï¿½SQL
             
             PreparedStatement stmts = conn.prepareStatement(sql);
             stmts.executeUpdate();  
@@ -494,21 +494,21 @@ public class TableOperate {
             }
     }
     
-    //½èÊé×¢Éäµ½ÓÃ»§ÐÅÏ¢
+    //ï¿½ï¿½ï¿½ï¿½×¢ï¿½äµ½ï¿½Ã»ï¿½ï¿½ï¿½Ï¢
     public static void borrowBook_Insert(String classname,String number,String user,String dateoff) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-borrowBook_Insert");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-borrowBook_Insert");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-borrowBook_Insert");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-borrowBook_Insert");
 
-            String sql = "insert into "+user+"Customer values('"+number+"','"+classname+"','"+search_bookname(classname, number)+"','"+dateoff+"');";    //ÒªÖ´ÐÐµÄSQL
+            String sql = "insert into "+user+"Customer values('"+number+"','"+classname+"','"+search_bookname(classname, number)+"','"+dateoff+"');";    //ÒªÖ´ï¿½Ðµï¿½SQL
             
             PreparedStatement stmts = conn.prepareStatement(sql);
             stmts.executeUpdate();  
@@ -522,21 +522,21 @@ public class TableOperate {
             }
     }
     
-    //»¹Êé¸üÐÂÊé¼®Êý¾Ý¿âÐÅÏ¢
+    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½é¼®ï¿½ï¿½ï¿½Ý¿ï¿½ï¿½ï¿½Ï¢
     public static void returnBook_Update(String classname,String number,String user,String dateoff) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-returnBook_Update");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-returnBook_Update");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-returnBook_Update");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-returnBook_Update");
 
-            String sql = "update "+classname+"Book set state = 'in' where number = '"+number+"';\n";    //ÒªÖ´ÐÐµÄSQL
+            String sql = "update "+classname+"Book set state = 'in' where number = '"+number+"';\n";    //ÒªÖ´ï¿½Ðµï¿½SQL
             PreparedStatement stmts_state = conn.prepareStatement(sql);
             stmts_state.executeUpdate();  
             stmts_state.close();
@@ -558,21 +558,21 @@ public class TableOperate {
                 e.printStackTrace();
             }
     }
-    //»¹Êé¸üÐÂÓÃ»§µÄÊý¾Ý¿âÐÅÏ¢
+    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½ï¿½ï¿½Ï¢
     public static void returnBook_Delete(String number,String user) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-returnBook_Delete");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-returnBook_Delete");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-returnBook_Delete");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-returnBook_Delete");
 
-            String sql = "delete from "+user+"Customer where number = '"+number+"';";  //ÒªÖ´ÐÐµÄSQL
+            String sql = "delete from "+user+"Customer where number = '"+number+"';";  //ÒªÖ´ï¿½Ðµï¿½SQL
             
             PreparedStatement stmts = conn.prepareStatement(sql);
             stmts.executeUpdate();  
@@ -585,21 +585,21 @@ public class TableOperate {
                 e.printStackTrace();
             }
     }
-    //Ðø½è¸üÐÂÁ½ÕßÊý¾Ý¿âÐÅÏ¢
+    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½ï¿½ï¿½Ï¢
     public static void prolongBook_Update(String classname,String number,String dateoff,String user) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-prolongBook_Update");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-prolongBook_Update");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-prolongBook_Update");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-prolongBook_Update");
 
-            String sql = "update "+classname+"Book set dateoff = '"+dateoff+"' where number = '"+number+"';\n";    //ÒªÖ´ÐÐµÄSQL
+            String sql = "update "+classname+"Book set dateoff = '"+dateoff+"' where number = '"+number+"';\n";    //ÒªÖ´ï¿½Ðµï¿½SQL
             PreparedStatement stmts_state = conn.prepareStatement(sql);
             stmts_state.executeUpdate();  
             stmts_state.close();
@@ -617,24 +617,24 @@ public class TableOperate {
             }
     }
     
-  //²éÑ¯¸öÈËÍ¼ÊéÐÅÏ¢
+  //ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½Í¼ï¿½ï¿½ï¿½ï¿½Ï¢
     public static void search_personal(String user) {
     	Information.bookarray.clear();
     	try{
     		
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-search_personal");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-search_personal");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-search_personal");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-search_personal");
 
-            String sql = "select * from "+user+"Customer;";    //ÒªÖ´ÐÐµÄSQL
-            ResultSet rs = stmt.executeQuery(sql);//´´½¨Êý¾Ý¶ÔÏó
+            String sql = "select * from "+user+"Customer;";    //ÒªÖ´ï¿½Ðµï¿½SQL
+            ResultSet rs = stmt.executeQuery(sql);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½ï¿½ï¿½
                 while (rs.next()){
                 	Book book = new Book();
                     book.number = rs.getString(1);
@@ -651,22 +651,22 @@ public class TableOperate {
                 e.printStackTrace();
             }
     }
-	//ÊÇ·ñ´æÔÚ¸ÃTable±í
+	//ï¿½Ç·ï¿½ï¿½ï¿½Ú¸ï¿½Tableï¿½ï¿½
     public static boolean isExist_Table(String table) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-isExist_Table");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-isExist_Table");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-isExist_Table");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-isExist_Table");
 
-            String sql = "show tables";    //ÒªÖ´ÐÐµÄSQL
-            ResultSet rs = stmt.executeQuery(sql);//´´½¨Êý¾Ý¶ÔÏó
+            String sql = "show tables";    //ÒªÖ´ï¿½Ðµï¿½SQL
+            ResultSet rs = stmt.executeQuery(sql);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½ï¿½ï¿½
                 while (rs.next()){
                     if(table.equals(rs.getString(1))) {
                     	return true;
@@ -681,22 +681,22 @@ public class TableOperate {
             }
 		return false;
     }
-	//²éÕÒÊéÃû
+	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     public static String search_bookname(String classname,String number) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-search_bookname");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-search_bookname");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-search_bookname");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-search_bookname");
 
-            String sql = "select * from "+classname+"book where number='"+number+"';";    //ÒªÖ´ÐÐµÄSQL
-            ResultSet rs = stmt.executeQuery(sql);//´´½¨Êý¾Ý¶ÔÏó
+            String sql = "select * from "+classname+"book where number='"+number+"';";    //ÒªÖ´ï¿½Ðµï¿½SQL
+            ResultSet rs = stmt.executeQuery(sql);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½ï¿½ï¿½
             while (rs.next()){
                 return rs.getString(3);
             }
@@ -710,22 +710,22 @@ public class TableOperate {
     	return "null";
     }
     
-	//²éÕÒÊé¼®×´Ì¬
+	//ï¿½ï¿½ï¿½ï¿½ï¿½é¼®×´Ì¬
     public static String search_bookstate(String classname,String number) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-search_bookstate");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-search_bookstate");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-search_bookstate");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-search_bookstate");
 
-            String sql = "select * from "+classname+"book where number='"+number+"';";    //ÒªÖ´ÐÐµÄSQL
-            ResultSet rs = stmt.executeQuery(sql);//´´½¨Êý¾Ý¶ÔÏó
+            String sql = "select * from "+classname+"book where number='"+number+"';";    //ÒªÖ´ï¿½Ðµï¿½SQL
+            ResultSet rs = stmt.executeQuery(sql);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½ï¿½ï¿½
             while (rs.next()){
                 return rs.getString(6);
             }
@@ -739,22 +739,22 @@ public class TableOperate {
     	return "null";
     }
     
-	//²éÕÒÊé¼®»¹ÊéÈÕÆÚ
+	//ï¿½ï¿½ï¿½ï¿½ï¿½é¼®ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     public static int search_bookdateoff(String classname,String number) {
     	try{
-            //µ÷ÓÃClass.forName()·½·¨¼ÓÔØÇý¶¯³ÌÐò
+            //ï¿½ï¿½ï¿½ï¿½Class.forName()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             Class.forName("com.mysql.jdbc.Driver");
-            System.out.println("³É¹¦¼ÓÔØMySQLÇý¶¯-search_bookdateoff");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-search_bookdateoff");
                 
-            String url=Information.JDBC_URL;    //JDBCµÄURL    
+            String url=Information.JDBC_URL;    //JDBCï¿½ï¿½URL    
             Connection conn;
 
             conn = DriverManager.getConnection(url,Information.username,Information.password);
-            Statement stmt = conn.createStatement(); //´´½¨Statement¶ÔÏó
-            System.out.println("³É¹¦Á¬½Óµ½Êý¾Ý¿â-search_bookdateoff");
+            Statement stmt = conn.createStatement(); //ï¿½ï¿½ï¿½ï¿½Statementï¿½ï¿½ï¿½ï¿½
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-search_bookdateoff");
 
-            String sql = "select * from "+classname+"book where number='"+number+"';";    //ÒªÖ´ÐÐµÄSQL
-            ResultSet rs = stmt.executeQuery(sql);//´´½¨Êý¾Ý¶ÔÏó
+            String sql = "select * from "+classname+"book where number='"+number+"';";    //ÒªÖ´ï¿½Ðµï¿½SQL
+            ResultSet rs = stmt.executeQuery(sql);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½ï¿½ï¿½
             while (rs.next()){
                 return Integer.parseInt(rs.getString(10));
             }
@@ -766,5 +766,179 @@ public class TableOperate {
                 e.printStackTrace();
             }
     	return 0;
+    }
+    
+    //ï¿½ï¿½È¡ï¿½Ã»ï¿½ï¿½Ä½ï¿½é¼®ï¿½ï¿½ï¿½ï¿½
+    public static ArrayList<String> getUserBorrowedClasses(String user) {
+    	ArrayList<String> classes = new ArrayList<String>();
+    	try{
+            Class.forName("com.mysql.jdbc.Driver");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-getUserBorrowedClasses");
+                
+            String url=Information.JDBC_URL;   
+            Connection conn;
+
+            conn = DriverManager.getConnection(url,Information.username,Information.password);
+            Statement stmt = conn.createStatement(); 
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-getUserBorrowedClasses");
+
+            String sql = "select distinct classname from "+user+"Customer;";
+            ResultSet rs = stmt.executeQuery(sql);
+            while (rs.next()){
+            	String className = rs.getString(1);
+            	if(!classes.contains(className)) {
+            		classes.add(className);
+            	}
+            }
+            rs.close();
+            stmt.close();
+            conn.close();
+            }catch(Exception e)
+            {
+                e.printStackTrace();
+            }
+    	return classes;
+    }
+    
+    //ï¿½ï¿½Ý¶ï¿½é¼®ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½Í¼ï¿½ï¿½
+    public static ArrayList<Book> getRecommendBooks(String user) {
+    	ArrayList<Book> recommendBooks = new ArrayList<Book>();
+    	ArrayList<String> borrowedClasses = getUserBorrowedClasses(user);
+    	
+    	//ï¿½ï¿½ï¿½ï¿½Ã»ï¿½Ð½ï¿½é¼®ï¿½ï¿½Â¼ï¿½ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½
+    	if(borrowedClasses.isEmpty()) {
+    		return recommendBooks;
+    	}
+    	
+    	//ï¿½ï¿½Ã¿ï¿½ï¿½ï¿½ï¿½ï¿½eï¿½ï¿½ï¿½Ð²ï¿½Ñ¯ï¿½É½ï¿½ï¿½ï¿½Í¼ï¿½ï¿½
+    	for(String className : borrowedClasses) {
+    		try{
+                Class.forName("com.mysql.jdbc.Driver");
+                System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-getRecommendBooks");
+                    
+                String url=Information.JDBC_URL;   
+                Connection conn;
+
+                conn = DriverManager.getConnection(url,Information.username,Information.password);
+                Statement stmt = conn.createStatement(); 
+                System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-getRecommendBooks");
+
+                //ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½Ã¸Ã·ï¿½ï¿½ï¿½ÐµÄ¿É½ï¿½ï¿½ï¿½Í¼ï¿½ï¿½
+                String sql = "select * from "+className+"Book where state='in';";
+                ResultSet rs = stmt.executeQuery(sql);
+                while (rs.next()){
+                	Book book = new Book();
+                    book.number = rs.getString(1);
+                    book.classnumber = rs.getString(2);
+                    book.name = rs.getString(3);
+                    book.classname = rs.getString(4);
+                    book.price = rs.getString(5);
+                    book.state = rs.getString(6);
+                    book.total = rs.getString(7);
+                    book.current = rs.getString(8);
+                    book.dateon = rs.getString(9);
+                    book.dateoff = rs.getString(10);
+                    recommendBooks.add(book);
+                }
+                rs.close();
+                stmt.close();
+                conn.close();
+                }catch(Exception e)
+                {
+                    e.printStackTrace();
+                }
+    	}
+    	
+    	return recommendBooks;
+    }
+    
+    //ï¿½ï¿½È¡ï¿½ï¿½ï¿½Ð½ï¿½é¼®ï¿½ï¿½ï¿½ï¿½
+    public static ArrayList<String> getAllBookClasses() {
+    	ArrayList<String> classes = new ArrayList<String>();
+    	try{
+            Class.forName("com.mysql.jdbc.Driver");
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-getAllBookClasses");
+                
+            String url=Information.JDBC_URL;   
+            Connection conn;
+
+            conn = DriverManager.getConnection(url,Information.username,Information.password);
+            Statement stmt = conn.createStatement(); 
+            System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-getAllBookClasses");
+
+            //ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¸ï¿½Bookï¿½ï¿½Î²ï¿½ï¿½ï¿½
+            String sql = "show tables;";
+            ResultSet rs = stmt.executeQuery(sql);
+            while (rs.next()){
+            	String tableName = rs.getString(1);
+            	//Ö»È¡ï¿½ï¿½Bookï¿½ï¿½Î²ï¿½ï¿½ï¿½ï¿½ï¿½â²»ï¿½ï¿½Customerï¿½ï¿½ï¿½
+            	if(tableName.endsWith("Book") && !tableName.contains("Customer")) {
+            		//È¥ï¿½ï¿½Book×º
+            		String className = tableName.substring(0, tableName.length() - 4);
+            		if(!classes.contains(className)) {
+            			classes.add(className);
+            		}
+            	}
+            }
+            rs.close();
+            stmt.close();
+            conn.close();
+            }catch(Exception e)
+            {
+                e.printStackTrace();
+            }
+    	return classes;
+    }
+    
+    //ï¿½ï¿½ï¿½ï¿½ï¿½Ð³ï¿½ï¿½ï¿½Æ¼ï¿½ï¿½Í¼ï¿½ï¿½
+    public static ArrayList<Book> getRandomRecommendBooks() {
+    	ArrayList<Book> recommendBooks = new ArrayList<Book>();
+    	ArrayList<String> allClasses = getAllBookClasses();
+    	
+    	//ï¿½ï¿½ï¿½ï¿½ï¿½Ð·ï¿½ï¿½ï¿½
+    	if(allClasses.isEmpty()) {
+    		return recommendBooks;
+    	}
+    	
+    	//ï¿½Ó¸Ã·ï¿½ï¿½ï¿½ï¿½Ð²ï¿½Ñ¯Ò»Ð©ï¿½É½ï¿½ï¿½ï¿½Í¼ï¿½ï¿½
+    	for(String className : allClasses) {
+    		try{
+                Class.forName("com.mysql.jdbc.Driver");
+                System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½MySQLï¿½ï¿½ï¿½ï¿½-getRandomRecommendBooks");
+                    
+                String url=Information.JDBC_URL;   
+                Connection conn;
+
+                conn = DriverManager.getConnection(url,Information.username,Information.password);
+                Statement stmt = conn.createStatement(); 
+                System.out.println("ï¿½É¹ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ý¿ï¿½-getRandomRecommendBooks");
+
+                //ï¿½ï¿½Ñ¯ï¿½ï¿½ï¿½Ã¸Ã·ï¿½ï¿½ï¿½ÐµÄ¿É½ï¿½ï¿½ï¿½Í¼ï¿½ï¿½
+                String sql = "select * from "+className+"Book where state='in' limit 3;";
+                ResultSet rs = stmt.executeQuery(sql);
+                while (rs.next()){
+                	Book book = new Book();
+                    book.number = rs.getString(1);
+                    book.classnumber = rs.getString(2);
+                    book.name = rs.getString(3);
+                    book.classname = rs.getString(4);
+                    book.price = rs.getString(5);
+                    book.state = rs.getString(6);
+                    book.total = rs.getString(7);
+                    book.current = rs.getString(8);
+                    book.dateon = rs.getString(9);
+                    book.dateoff = rs.getString(10);
+                    recommendBooks.add(book);
+                }
+                rs.close();
+                stmt.close();
+                conn.close();
+                }catch(Exception e)
+                {
+                    e.printStackTrace();
+                }
+    	}
+    	
+    	return recommendBooks;
     }
 }

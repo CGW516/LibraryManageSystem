@@ -1,7 +1,9 @@
 package com.littleheap.User;
 
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 
+import com.littleheap.Book;
 import com.littleheap.MainInterface;
 import com.littleheap.DataBase.TableOperate;
 import com.littleheap.Static.Information;
@@ -12,20 +14,27 @@ import java.awt.Font;
 import java.awt.TextArea;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+
 import javax.swing.JTextArea;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
+import javax.swing.border.TitledBorder;
 
 public class BorrowBook_Information extends JPanel implements ActionListener {
 	private JButton back;
 	private static JTextArea textArea;
+	private static JTextArea recommendTextArea;
 	private static String info;
+	private static String recommendInfo;
 	private JTextField tf_number;
 	private JLabel lb_number;
 	private JButton btn_borrow;
 	private JLabel lb_dateoff;
 	private JTextField tf_dateoff;
+	private JLabel lb_recommend;
+	private JPanel recommendPanel;
 
 	/**
 	 * Create the panel.
@@ -35,52 +44,88 @@ public class BorrowBook_Information extends JPanel implements ActionListener {
 		setLayout(null);
 		
 		back = new JButton("\u8FD4\u56DE");
-		back.setFont(new Font("ËÎÌå", Font.PLAIN, 26));
+		back.setFont(new Font("ï¿½ï¿½ï¿½ï¿½", Font.PLAIN, 26));
 		back.setBounds(0, 0, 115, 82);
 		add(back);
 		back.addActionListener(this);
 		
+		//ï¿½ï¿½ï¿½ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½Ð±ï¿½ï¿½ï¿½
 		textArea = new JTextArea();
-		textArea.setFont(new Font("Monospaced", Font.PLAIN, 20));
-		textArea.setBounds(152, 142, 1111, 782);
-		add(textArea);
-		
+		textArea.setFont(new Font("Monospaced", Font.PLAIN, 18));
+		textArea.setBounds(152, 142, 800, 782);
 		textArea.setEditable(false);
 		
+		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¶ï¿½
+		JScrollPane scrollPane = new JScrollPane(textArea);
+		scrollPane.setBounds(152, 142, 800, 782);
+		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+		add(scrollPane);
+		
 		lb_number = new JLabel("\u56FE\u4E66\u7F16\u53F7\uFF1A");
-		lb_number.setFont(new Font("ËÎÌå", Font.BOLD, 35));
+		lb_number.setFont(new Font("ï¿½ï¿½ï¿½ï¿½", Font.BOLD, 35));
 		lb_number.setBounds(152, 39, 185, 55);
 		add(lb_number);
 		
 		tf_number = new JTextField();
-		tf_number.setFont(new Font("ËÎÌå", Font.BOLD, 35));
+		tf_number.setFont(new Font("ï¿½ï¿½ï¿½ï¿½", Font.BOLD, 35));
 		tf_number.setColumns(10);
 		tf_number.setBounds(317, 29, 226, 75);
 		add(tf_number);
 		
 		btn_borrow = new JButton("\u501F\u4E66");
-		btn_borrow.setFont(new Font("ËÎÌå", Font.BOLD, 35));
+		btn_borrow.setFont(new Font("ï¿½ï¿½ï¿½ï¿½", Font.BOLD, 35));
 		btn_borrow.setBounds(926, 26, 251, 80);
 		add(btn_borrow);
 		btn_borrow.addActionListener(this);
 		
 		lb_dateoff = new JLabel("\u671F\u9650\uFF1A");
-		lb_dateoff.setFont(new Font("ËÎÌå", Font.BOLD, 35));
+		lb_dateoff.setFont(new Font("ï¿½ï¿½ï¿½ï¿½", Font.BOLD, 35));
 		lb_dateoff.setBounds(575, 39, 185, 55);
 		add(lb_dateoff);
 		
 		tf_dateoff = new JTextField();
-		tf_dateoff.setFont(new Font("ËÎÌå", Font.BOLD, 35));
+		tf_dateoff.setFont(new Font("ï¿½ï¿½ï¿½ï¿½", Font.BOLD, 35));
 		tf_dateoff.setColumns(10);
 		tf_dateoff.setBounds(679, 29, 226, 75);
 		add(tf_dateoff);
 		
-		info = "Í¼Êé±àºÅ     ·ÖÀà±àºÅ     Í¼ÊéÃû³Æ                ·ÖÀàÃû³Æ      ¼Û¸ñ     ×´Ì¬     »ñÈ¡ÈË     ÖÕÖ¹ÈÕÆÚ\n";
+		//ï¿½ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+		lb_recommend = new JLabel("\u4E66\u7C4D\u63A8\u8350");
+		lb_recommend.setFont(new Font("ï¿½ï¿½ï¿½ï¿½", Font.BOLD, 28));
+		lb_recommend.setForeground(new Color(139, 69, 19));
+		lb_recommend.setBounds(970, 130, 180, 40);
+		add(lb_recommend);
+		
+		//ï¿½ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó±ß¿ï¿½
+		recommendPanel = new JPanel();
+		recommendPanel.setLayout(null);
+		recommendPanel.setBackground(new Color(255, 248, 220));
+		recommendPanel.setBorder(new TitledBorder(null, "ï¿½ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½", TitledBorder.LEADING, TitledBorder.TOP, new Font("ï¿½ï¿½ï¿½ï¿½", Font.BOLD, 20), new Color(139, 69, 19)));
+		recommendPanel.setBounds(970, 170, 300, 750);
+		add(recommendPanel);
+		
+		//ï¿½ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð±ï¿½ï¿½ï¿½
+		recommendTextArea = new JTextArea();
+		recommendTextArea.setFont(new Font("Monospaced", Font.PLAIN, 16));
+		recommendTextArea.setEditable(false);
+		recommendTextArea.setBackground(new Color(255, 248, 220));
+		recommendTextArea.setLineWrap(true);
+		recommendTextArea.setWrapStyleWord(true);
+		
+		//ï¿½ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¶ï¿½
+		JScrollPane recommendScrollPane = new JScrollPane(recommendTextArea);
+		recommendScrollPane.setBounds(10, 25, 280, 715);
+		recommendScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+		recommendScrollPane.setBorder(null);
+		recommendPanel.add(recommendScrollPane);
+		
+		info = "Í¼ï¿½ï¿½ï¿½ï¿½     ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½     Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½                ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½      ï¿½Û¸ï¿½     ×´Ì¬     ï¿½ï¿½È¡ï¿½ï¿½     ï¿½ï¿½Ö¹ï¿½ï¿½ï¿½ï¿½\n";
+		recommendInfo = "";
 		
 	}
 	
 	public static void setTextArea() {
-		info = "Í¼Êé±àºÅ     ·ÖÀà±àºÅ     Í¼ÊéÃû³Æ                ·ÖÀàÃû³Æ      ¼Û¸ñ     ×´Ì¬     »ñÈ¡ÈË     ÖÕÖ¹ÈÕÆÚ\n";
+		info = "Í¼ï¿½ï¿½ï¿½ï¿½     ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½     Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½                ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½      ï¿½Û¸ï¿½     ×´Ì¬     ï¿½ï¿½È¡ï¿½ï¿½     ï¿½ï¿½Ö¹ï¿½ï¿½ï¿½ï¿½\n";
 		
 		for(int i=0;i<Information.bookarray.size();i++) {
 			info = info+"  "+Information.bookarray.get(i).number+"          ";
@@ -103,32 +148,75 @@ public class BorrowBook_Information extends JPanel implements ActionListener {
             
 		}
 		textArea.setText(info);
+		
+		//ï¿½ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½
+		setRecommendArea();
+	}
+	
+	//ï¿½ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	public static void setRecommendArea() {
+		ArrayList<Book> recommendBooks = TableOperate.getRecommendBooks(Information.user);
+		
+		//ï¿½ï¿½ï¿½ï¿½Ã»ï¿½Ð½ï¿½é¼®ï¿½ï¿½Â¼ï¿½ï¿½ï¿½ï¿½ï¿½á¹©ï¿½ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½
+		if(recommendBooks.isEmpty()) {
+			recommendBooks = TableOperate.getRandomRecommendBooks();
+		}
+		
+		recommendInfo = "";
+		
+		if(recommendBooks.isEmpty()) {
+			recommendInfo = "ï¿½ï¿½Ê±Ã»ï¿½ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½\n\nï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö²ï¿½ï¿½ï¿½Í¼ï¿½é£¡";
+		} else {
+			recommendInfo = "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä½ï¿½é¼®ï¿½ï¿½Â¼ï¿½ï¿½\nÎªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ë£º\n\n";
+			recommendInfo += "================================\n\n";
+			
+			for(int i=0;i<recommendBooks.size();i++) {
+				Book book = recommendBooks.get(i);
+				recommendInfo += "ã€"+(i+1)+"ã€‘ã€Š"+book.name+"ã€‹\n";
+				recommendInfo += "    ï¿½ï¿½ï¿½ï¿½Æ£ï¿½"+book.classname+"\n";
+				recommendInfo += "    ï¿½ï¿½ï¿½ë£ºï¿½ï¿½ï¿½ï¿½\n";
+				recommendInfo += "    ×´Ì£ï¿½"+(book.state.equals("in") ? "ï¿½É½ï¿½ï¿½ï¿½" : "ï¿½Ñ½ï¿½ï¿½ï¿½")+"\n";
+				recommendInfo += "    ï¿½à¼¶ï¿½ï¿½"+book.number+"\n\n";
+				
+				if(i >= 9) { //Ö»ï¿½ï¿½Ê¾Ç°10ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½
+					recommendInfo += "... ï¿½ï¿½ï¿½Ð¼ï¿½Æ¼ï¿½ ...\n";
+					break;
+				}
+			}
+			
+			recommendInfo += "\n================================\n";
+			recommendInfo += "ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ¼ï¿½ï¿½ï¿½ï¿½É½ï¿½ï¿½ï¿½";
+		}
+		
+		recommendTextArea.setText(recommendInfo);
 	}
 	
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
 		if(e.getSource() == back) {
-			//µã»÷·µ»Ø°´Å¥
+			//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø°ï¿½Å¥
 			MainInterface.BorrowInfotoBorrow();
 		}if(e.getSource() == btn_borrow) {
-			//µã»÷½èÊé°´Å¥
-			//ÏÈÅÐ¶¨ÊÇ·ñÓÐ´ËÊé
+			//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½é°´Å¥
+			//ï¿½ï¿½ï¿½Ð¶ï¿½ï¿½Ç·ï¿½ï¿½Ð´ï¿½ï¿½ï¿½
 			if(TableOperate.search_bookname(Information.search_classname, tf_number.getText()).equals("null")) {
-				JOptionPane.showMessageDialog(null, "ÊäÈë½èÊéÐÅÏ¢ÓÐÎó", "½èÊéÊ§°Ü", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(null, "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢ï¿½ï¿½ï¿½ï¿½", "ï¿½ï¿½ï¿½ï¿½Ê§ï¿½ï¿½", JOptionPane.ERROR_MESSAGE);
 				tf_number.setText("");
 				tf_dateoff.setText("");
 			}else {
-				//ÅÐ¶¨´ËÊéÊÇ·ñÒÑ±»½è³ö
+				//ï¿½Ð¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç·ï¿½ï¿½Ñ±ï¿½ï¿½ï¿½ï¿½
 				if(TableOperate.search_bookstate(Information.search_classname,  tf_number.getText()).equals("in")) {
 					TableOperate.borrowBook_Update(Information.search_classname, tf_number.getText(), Information.user, tf_dateoff.getText().toString());
 					TableOperate.borrowBook_Insert(Information.search_classname, tf_number.getText(), Information.user, tf_dateoff.getText().toString());
 					tf_number.setText("");
 					tf_dateoff.setText("");
+					//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Âºï¿½ï¿½ï¿½ï¿½Âµï¿½Æ¼ï¿½ï¿½ï¿½ï¿½ï¿½
+					setRecommendArea();
 					MainInterface.BorrowInfotoBorrow();
 					MainInterface.BorrowtoUser();
 				}else {
-					JOptionPane.showMessageDialog(null, "¸ÃÊéÒÑ½è³öÖÁ£º"+TableOperate.search_bookdateoff(Information.search_classname, tf_number.getText()), "½èÊéÊ§°Ü", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(null, "ï¿½ï¿½ï¿½ï¿½ï¿½Ñ½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"+TableOperate.search_bookdateoff(Information.search_classname, tf_number.getText()), "ï¿½ï¿½ï¿½ï¿½Ê§ï¿½ï¿½", JOptionPane.ERROR_MESSAGE);
 					tf_number.setText("");
 					tf_dateoff.setText("");
 				}
